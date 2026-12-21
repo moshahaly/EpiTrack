@@ -4,7 +4,7 @@
  * The build replaces BUILD_ID and the asset list below.
  */
 
-const BUILD_ID = 'settings-20261221'
+const BUILD_ID = 'polish-20261221'
 const CACHE = `epitrack-${BUILD_ID}`
 const CORE = [
   '/',
@@ -14,6 +14,7 @@ const CORE = [
   '/Icons/icon-512.png',
   '/Icons/icon-maskable-512.png',
   '/Icons/apple-touch-icon.png',
+  '/Icons/icon.svg',
 ]
 const BUILD_ASSETS = [
   '/Assets/index-CyBcz1Hl.js',
@@ -21,6 +22,8 @@ const BUILD_ASSETS = [
   '/Assets/report-actions.js',
   '/Assets/report-actions.css',
   '/Assets/settings.js',
+  '/Assets/epitrack-polish.css',
+  '/Assets/epitrack-polish.js',
 ]
 const PRECACHE = Array.from(new Set(CORE.concat(BUILD_ASSETS)))
 
