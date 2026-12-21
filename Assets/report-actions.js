@@ -4,9 +4,9 @@ function relocateReportActions() {
   const boardPane = root?.querySelector(".board-pane");
   const boardIntro = boardPane?.querySelector(".board-intro");
   const handover = root?.querySelector(".topbar-right .handover-btn");
-  const exportData = root?.querySelector(".topbar-right .export-btn");
+  const install = root?.querySelector(".topbar-right .install-btn");
 
-  if (!boardPane || !boardIntro || !handover || !exportData) return;
+  if (!boardPane || !boardIntro || !handover) return;
 
   let actions = Array.from(boardPane.children).find((child) =>
     child.classList.contains("report-actions"),
@@ -15,23 +15,33 @@ function relocateReportActions() {
   if (!actions) {
     actions = document.createElement("div");
     actions.className = "report-actions";
-    actions.setAttribute("aria-label", "Reports");
+    actions.setAttribute("aria-label", "Quick actions");
 
     const label = document.createElement("span");
     label.className = "report-actions-label";
-    label.textContent = "Reports";
+    label.textContent = "Quick actions";
     actions.append(label);
     boardPane.insertBefore(actions, boardIntro.nextSibling);
+  }
 
-    for (const [kind, text, title, source] of [
-      ["handover", "Print handover", "Print the handover sheet or save it as a PDF", handover],
-      ["export", "Download data", "Download all follow-up data as JSON", exportData],
-    ]) {
-      const button = document.createElement("button");
+  const actionsByKind = [
+    ["handover", "Print handover", "Print the handover sheet or save it as a PDF", handover],
+    ["install", "Install app", "Install EpiTrack on this device", install],
+  ];
+
+  for (const [kind, text, title, source] of actionsByKind) {
+    let button = actions.querySelector(`[data-report-kind="${kind}"]`);
+
+    if (!source) {
+      button?.remove();
+      continue;
+    }
+
+    if (!button) {
+      button = document.createElement("button");
       button.type = "button";
       button.className = "btn ghost small report-action-button";
-      button.setAttribute("aria-label", text);
-      button.title = title;
+      button.dataset.reportKind = kind;
 
       const icon = source.querySelector("svg");
       if (icon) button.append(icon.cloneNode(true));
@@ -39,13 +49,17 @@ function relocateReportActions() {
       const buttonText = document.createElement("span");
       buttonText.textContent = text;
       button.append(buttonText);
+
       button.addEventListener("click", () => {
-        root.querySelector(
-          kind === "handover" ? ".topbar-right .handover-btn" : ".topbar-right .export-btn",
-        )?.click();
+        const selector =
+          kind === "handover" ? ".topbar-right .handover-btn" : ".topbar-right .install-btn";
+        root.querySelector(selector)?.click();
       });
       actions.append(button);
     }
+
+    button.setAttribute("aria-label", text);
+    button.title = title;
   }
 }
 

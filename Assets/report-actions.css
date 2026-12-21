@@ -1,5 +1,6 @@
 .topbar-right > .handover-btn,
-.topbar-right > .export-btn {
+.topbar-right > .export-btn,
+.topbar-right > .install-btn {
   display: none !important;
 }
 
