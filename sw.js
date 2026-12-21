@@ -4,7 +4,7 @@
  * The build replaces BUILD_ID and the asset list below.
  */
 
-const BUILD_ID = 'remove-download-20261221'
+const BUILD_ID = 'settings-20261221'
 const CACHE = `epitrack-${BUILD_ID}`
 const CORE = [
   '/',
@@ -20,6 +20,7 @@ const BUILD_ASSETS = [
   '/Assets/index-D4iYea4T.css',
   '/Assets/report-actions.js',
   '/Assets/report-actions.css',
+  '/Assets/settings.js',
 ]
 const PRECACHE = Array.from(new Set(CORE.concat(BUILD_ASSETS)))
 

@@ -31,3 +31,96 @@
     justify-content: flex-start;
   }
 }
+
+.settings-panel {
+  margin-top: 16px;
+  padding: 22px;
+}
+
+.settings-panel h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 20px;
+}
+
+.settings-panel > p {
+  max-width: 620px;
+  margin: 8px 0 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.settings-group {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings-group h3 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.settings-group > p,
+.settings-help,
+.settings-version {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.settings-mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-mode-options .active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.settings-initials-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.settings-initials-row .field {
+  width: min(220px, 100%);
+  margin: 0;
+}
+
+.settings-status {
+  min-height: 20px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.settings-open .stat-grid,
+.settings-open .board-empty,
+.settings-open .patient-list,
+.settings-open .board-legend {
+  display: none;
+}
+
+.settings-open .settings-panel {
+  display: block;
+}
+
+.simple-mode .stat-grid,
+.simple-mode .pc-meta,
+.simple-mode .hero-foot {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .settings-panel {
+    padding: 18px;
+  }
+}
