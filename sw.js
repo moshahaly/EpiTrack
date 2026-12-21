@@ -4,7 +4,7 @@
  * The build replaces BUILD_ID and the asset list below.
  */
 
-const BUILD_ID = 'reports-actions-20261221'
+const BUILD_ID = 'remove-download-20261221'
 const CACHE = `epitrack-${BUILD_ID}`
 const CORE = [
   '/',

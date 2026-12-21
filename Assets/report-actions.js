@@ -5,8 +5,11 @@ function relocateReportActions() {
   const boardIntro = boardPane?.querySelector(".board-intro");
   const handover = root?.querySelector(".topbar-right .handover-btn");
   const install = root?.querySelector(".topbar-right .install-btn");
+  const exportData = root?.querySelector(".topbar-right .export-btn");
 
   if (!boardPane || !boardIntro || !handover) return;
+
+  exportData?.remove();
 
   let actions = Array.from(boardPane.children).find((child) =>
     child.classList.contains("report-actions"),
