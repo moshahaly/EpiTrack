@@ -4,18 +4,23 @@
  * The build replaces BUILD_ID and the asset list below.
  */
 
-const BUILD_ID = '5f0984c20f'
+const BUILD_ID = 'reports-actions-20261221'
 const CACHE = `epitrack-${BUILD_ID}`
 const CORE = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png',
-  '/icons/apple-touch-icon.png',
+  '/Icons/icon-192.png',
+  '/Icons/icon-512.png',
+  '/Icons/icon-maskable-512.png',
+  '/Icons/apple-touch-icon.png',
 ]
-const BUILD_ASSETS = ['/assets/index-CyBcz1Hl.js','/assets/index-D4iYea4T.css']
+const BUILD_ASSETS = [
+  '/Assets/index-CyBcz1Hl.js',
+  '/Assets/index-D4iYea4T.css',
+  '/Assets/report-actions.js',
+  '/Assets/report-actions.css',
+]
 const PRECACHE = Array.from(new Set(CORE.concat(BUILD_ASSETS)))
 
 const saveFile = async (cache, url) => {
